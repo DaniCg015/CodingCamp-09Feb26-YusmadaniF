@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Nexora Tech Solutions</title>
+
+        <!-- Font Awesome -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+        <!-- Google Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+        <!-- CSS -->
+        <link rel="stylesheet" href="css/style.css" />
+    </head>
+
+    <body>
+    <!-- ================= NAVBAR ================= -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <h2 class="logo">
+                <a href="#home">
+                    <i class="fa-solid fa-microchip"></i>
+                    Nexora
+                </a>
+            </h2>
+
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#profile">Our Profile</a></li>
+                <li><a href="#message">Message Us</a></li>
+                <li>
+                    <button id="logout-btn" class="logout-btn">
+                        <i class="fa-solid fa-right-from-bracket"></i> Logout
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ================= NAME GATE ================= -->
+    <section id="name-gate" class="name-gate" data-active="true" aria-hidden="true">
+        <div class="name-box" role="dialog" aria-modal="true">
+            <h2>
+                <i class="fa-solid fa-hand"></i>
+                Selamat Datang
+            </h2>
+
+            <p>Silakan masukkan nama Anda untuk melanjutkan</p>
+
+            <input 
+                type="text" 
+                id="user-name-input" 
+                placeholder="Nama Anda" 
+                autocomplete="off"
+                aria-label="Masukkan Nama"
+            />
+
+            <button id="save-name-btn">Masuk</button>
+
+            <p id="name-error" class="error-text" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <main id="main-content">
+        <!-- ================= HOME ================= -->
+        <section id="home" class="home reveal">
+            <div class="home-content">
+                <h1>Hi <span id="user-name"></span></h1>
+
+                <p class="home-subtitle">
+                    Selamat datang di website resmi Nexora Tech Solutions
+                </p>
+
+                <!--  CTA  -->
+                <div class="hero-actions">
+                    <a href="#profile" class="btn-primary">
+                        <i class="fa-solid fa-building"></i>
+                        Explore Company
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= OUR PROFILE ================= -->
+        <section id="profile" class="profile reveal">
+
+            <div class="profile-wrapper">
+
+                <!-- Banner -->
+                <div class="profile-banner">
+                    <h2>Nexora Tech Solutions</h2>
+                    <p class="tagline">Building Smart Digital Solutions</p>
+                </div>
+
+                <!-- About -->
+                <div class="profile-content">
+                    <h3>About the Company</h3>
+                    <p>
+                        Nexora Tech Solutions adalah perusahaan IT yang fokus membantu bisnis dan individu membangun solusi digital yang modern dan relevan. Kami mengembangkan website, aplikasi berbasis web, serta sistem informasi yang dirancang sesuai kebutuhan.
+                    </p>
+                </div>
+
+                <!-- Vision & Mission -->
+                <div class="profile-content">
+                    <h3>Visi</h3>
+                    <p>
+                        Menjadi partner teknologi yang andal dalam menciptakan solusi digital yang cerdas, efektif, dan berkelanjutan.
+                    </p>
+
+                    <h3>Misi</h3>
+                    <ul>
+                        <li>Mengembangkan produk digital yang fungsional dan mudah digunakan.</li>
+                        <li>Membantu klien memanfaatkan teknologi secara optimal.</li>
+                        <li>Menghadirkan solusi IT yang inovatif dan relevan.</li>
+                        <li>Menjaga kualitas layanan melalui kolaborasi yang baik.</li>
+                        <li>Terus beradaptasi dengan perkembangan teknologi.</li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ================= MESSAGE US ================= -->
+        <section id="message" class="message reveal">
+            <h2>Message Us</h2>
+
+            <div class="message-container">
+
+                <!-- FORM -->
+                <form id="contact-form" novalidate>
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" placeholder="Nama lengkap" />
+                        <small class="error-message" id="error-name"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" placeholder="Email aktif" />
+                        <small class="error-message" id="error-email"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input 
+                            type="text"
+                            id="phone"
+                            placeholder="08xxxxxxxxxx"
+                            oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                        />
+                        <small class="error-message" id="error-phone"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="messageText">Message</label>
+                        <textarea id="messageText" placeholder="Tulis pesan Anda"></textarea>
+                        <small class="error-message" id="error-messageText"></small>
+                    </div>
+
+                    <button type="submit" id="submit-btn">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        Submit
+                    </button>
+
+                    <p id="success-message" class="success-text"></p>
+                </form>
+
+                <!-- RESULT -->
+                <div class="result">
+                    <h3><i class="fa-solid fa-clipboard-check"></i> Submission Details</h3>
+
+                    <div class="result-card">
+                        <div class="result-item">
+                            <i class="fa-regular fa-clock"></i>
+                            <div>
+                                <span class="result-label">Waktu</span>
+                                <span id="result-time">-</span>
+                            </div>
+                        </div>
+
+                        <div class="result-item">
+                            <i class="fa-regular fa-user"></i>
+                            <div>
+                                <span class="result-label">Nama</span>
+                                <span id="result-name">-</span>
+                            </div>
+                        </div>
+
+                        <div class="result-item">
+                            <i class="fa-regular fa-envelope"></i>
+                            <div>
+                                <span class="result-label">Email</span>
+                                <span id="result-email">-</span>
+                            </div>
+                        </div>
+
+                        <div class="result-item">
+                            <i class="fa-solid fa-phone"></i>
+                            <div>
+                                <span class="result-label">No. HP</span>
+                                <span id="result-phone">-</span>
+                            </div>
+                        </div>
+
+                        <div class="result-item">
+                            <i class="fa-regular fa-message"></i>
+                            <div>
+                                <span class="result-label">Pesan</span>
+                                <span id="result-message">-</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= POPUP SUCCESS ================= -->
+    <div id="popup-success" class="popup-success">
+        Form berhasil dikirim. Terima kasih telah menghubungi kami.
+    </div>
+
+    <!-- ================= GUEST CONFIRM MODAL ================= -->
+    <div id="guest-modal" class="guest-modal">
+        <div class="guest-modal-box">
+            <h3>Nama belum diisi</h3>
+            <p>Masuk sebagai Guest?</p>
+
+            <div class="guest-modal-actions">
+                <button id="guest-cancel">Batal</button>
+                <button id="guest-confirm">Ya, Masuk</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= GUEST SESSION INFO ================= -->
+    <div id="guest-session-info" class="guest-session-info">
+        Sesi Guest berakhir. Silakan login kembali.
+    </div>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+        <p>© 2026 Nexora Tech Solutions</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/script.js"></script>
+    </body>
+</html>
